@@ -1,0 +1,927 @@
+
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry,graphicx,booktabs,multirow,float,caption}
+\usepackage{enumitem,tabularx}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[titles]{tocloft}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\setlength{\parskip}{0.5em}
+\captionsetup{font=small,labelfont=bf}
+\begin{document}
+
+\begin{titlepage}
+    \vspace*{0.8cm}
+    \begin{center}
+        {\huge \textbf{课 \quad 程 \quad 设 \quad 计 \quad 报 \quad 告}}
+    \end{center}
+    
+    \vspace{1cm}
+    
+    \begin{center}
+        \large
+        \renewcommand{\arraystretch}{1.3}
+        \begin{tabular}{r l}
+            \textbf{课程名称} & \underline{\makebox[10cm][c]{数学建模与数学实验课程设计}} \\
+            \textbf{题\qquad 目} & \underline{\makebox[10cm][c]{“同心协力”项目的动力学建模与协作策略研究}} \\
+            \textbf{指导教师} & \underline{\makebox[10cm][c]{黄静静}} \\
+            \textbf{设计起止日期} & \underline{\makebox[10cm][c]{2026.6.1-2026.6.12}} \\
+            \textbf{学\qquad 院} & \underline{\makebox[10cm][c]{理学院}} \\
+            \textbf{专\qquad 业} & \underline{\makebox[10cm][c]{信息与计算科学}} \\
+            \textbf{学生姓名} & \underline{\makebox[10cm][c]{李雨萌}} \\
+            \textbf{学生姓名} & \underline{\makebox[10cm][c]{娄雨希}} \\
+            \textbf{学生姓名} & \underline{\makebox[10cm][c]{于欣雨}} \\
+            \textbf{成\qquad 绩} & \underline{\makebox[10cm][c]{}} \\
+        \end{tabular}
+    \end{center}
+    
+    \vspace{0.8cm}
+    
+    \noindent {\large \textbf{评语：}}
+\end{titlepage}
+
+\begin{abstract}
+本文针对"同心协力"团队素质拓展项目中排球与同心鼓的耦合运动控制问题，建立了从理想到现实、从分析到控制的多层次数学物理模型体系，系统研究了四个递进的核心问题。
+
+\textbf{针对第一问}，在完全弹性碰撞与恒定拉力假设下，将系统降维为球的竖直抛体与鼓的一维简谐振子两个子问题。由动量守恒与动能守恒推导碰撞后球速与鼓速的关系，结合鼓面运动微分方程 $m_2\ddot{z}=-nFz/l-m_2g$ 的解析通解，给出了拉力 $F$ 与初始下偏量 $z_0$ 关于颠球高度 $h_b$ 和发力占比 $q$ 的完整闭式解。数值计算表明：以 $n=8$、$l=1.7$ m 为例，$h_b=0.4$ m、$q=0.5$ 时最优拉力为 $92.49$ N、$|z_0|=0.100$ m；$q=1.0$ 时拉力降至 $23.12$ N 但 $|z_0|$ 增至 $0.362$ m，揭示了"短时大力"与"长时小力"两种策略在力度与下偏量之间的内在权衡。
+
+\textbf{针对第二问}，将鼓视为刚体，采用 ZYX 序 Tait-Bryan 欧拉角描述三维姿态，基于牛顿-欧拉运动方程建立 12 维常微分方程初值问题，以 RK45 自适应步长算法（相对容差 $10^{-9}$）进行高精度数值积分。对发力时机误差，提出"冲量均摊假说"将时间维度折算为力度偏差。九组代表工况的纯物理正向仿真（不依赖经验系数）表明：纯力度偏差工况中，相邻两人同向超力 $+10$ N 导致倾角 $0.418^\circ$，对角两人超力仅 $0.179^\circ$（比值 $2.34{:}1$），揭示了误差空间分布的对消效应；含时机提前的工况中，单边提前发力可导致高达 $0.320^\circ$ 的倾斜，而力度与时机误差作用于不同方位时可发生力矩对消现象（如对角两人提前叠加其他偏差，倾角降至 $0.070^\circ$），证实了复杂工况下的时空耦合效应。后续第三、四问改用功率律标定方案予以改进。
+
+\textbf{针对第三问}，定义"长时小力"（制度A，$q=1.0$，$F_0=18.14$ N）与"短时大力"（制度B，$q\approx0.42$，$F_0=102.72$ N）两种典型发力制度。在力度误差 $\Delta F\sim\mathcal{N}(0,\sigma^2)$ 与时机误差 $\Delta t\sim\mathcal{N}(0,\sigma_t^2)$ 的随机扰动下，对 $n=8,10,12$ 三种团队规模分别执行 500 次蒙特卡洛仿真。单人确定性误差分析中，制度A相对误差 $+10\%$、$n=8$ 时倾角为 $0.312^\circ$，制度B仅 $0.048^\circ$，后者为前者的 $15.4\%$。蒙特卡洛统计表明：制度B对力度误差几乎免疫（$\sigma=3$ N、$\sigma_t=0$ 时 $n=8$ 倾角均值仅 $0.040^\circ$），而制度A高达 $1.308^\circ$。同时发现制度A下存在"人数悖论"：$n$ 从 8 增至 12，$\sigma=1$ N 时倾角均值反而由 $0.436^\circ$ 升至 $0.522^\circ$，揭示盲目增加参与者并不能提升系统稳定性。
+
+\textbf{针对第四问}，当球偏斜 $\beta=1^\circ$ 时，基于镜面反射原理确定目标鼓面倾角 $\alpha_{\text{target}}=0.5^\circ$、方位角 $192^\circ$。以 Nelder-Mead 无梯度优化算法求解差异化拉力分配：1 号队员 $120.50$ N、2 号 $101.36$ N、其余 $82.18$ N，全员推迟 $0.030$ s 发力。蒙特卡洛稳定性验证表明，即使在 $\sigma=3.0$ N、$\sigma_t=0.06$ s 的强噪声下，纠偏偏差均值仅 $-0.022^\circ$，标准差 $0.246^\circ$，策略稳定性良好。
+
+\textbf{关键词：}完全弹性碰撞；牛顿-欧拉方程；蒙特卡洛仿真；Nelder-Mead优化；镜面反射纠偏
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+% ============================================================
+%  §1  问题重述
+% ============================================================
+\section{问题重述}
+
+"同心协力"是一项团队协作的素质拓展活动\cite{mao2020, cai2019}。如图所示，同心鼓由内外两个同心圆环框架组成，鼓面水平张紧其上；鼓的侧壁均匀固定有 $n$ 根长度为 $l$ 的绳索，分别由 $n$ 名参与者各持一端。参与者通过协调拉绳的时机与力度，使鼓面做上下往复运动，从而将置于鼓面中心的排球持续颠起。
+
+本文围绕以下四个递进问题展开研究：
+
+\begin{enumerate}
+  \item \textbf{第一问——理想条件下的最优策略：}
+    假设所有队员拉力完全相同、发力时机绝对一致，球与鼓面发生完全弹性碰撞，忽略空气阻力。
+    建立数学模型，确定使排球每次反弹高度稳定维持在目标值 $h_b$ 的最优发力大小 $F$ 与初始下偏量 $z_0$，并分析关键参数之间的规律。
+
+  \item \textbf{第二问——现实误差对鼓面姿态的影响：}
+    在理想策略的基础上，引入现实因素：部分队员的拉力大小与标准值存在偏差，或发力时机有所提前。
+    建立三维姿态动力学模型，定量分析不同误差组合（包含力度误差与时机误差）对碰撞瞬间鼓面倾角的影响。
+
+  \item \textbf{第三问——策略稳定性的敏感性分析：}
+    对比"长时小力"与"短时大力"两种典型发力制度，在力度误差 $\sigma$ 与时机误差 $\sigma_t$ 均服从正态分布的假设下，通过蒙特卡洛仿真评估两种制度在不同团队规模 $n$ 下的鼓面倾角期望与波动水平，量化其抗干扰能力的差异。
+
+  \item \textbf{第四问——球体偏斜轨迹的主动纠偏策略：}
+    当球体发生 $\beta = 1^\circ$ 的轨迹偏移时，利用镜面反射原理确定所需的鼓面目标倾角，并通过非线性优化方法求解各队员的差异化拉力分配方案，使下一次碰撞将球弹回竖直方向；同时对该方案进行蒙特卡洛稳定性验证。
+\end{enumerate}
+
+% ============================================================
+%  §2  基本假设
+% ============================================================
+\section{问题假设}
+
+为使建立的数学物理模型既能准确反映实际系统的主要动力学特征，又便于定量求解与仿真，本文提出以下基本假设：
+
+\begin{enumerate}
+    \item \textbf{完全弹性碰撞假设：} 假设排球与鼓面接触时间极短，碰撞过程没有机械能损失，将球与鼓的交互视为一维或三维空间内的完全弹性碰撞。
+    \item \textbf{鼓面刚性假设：} 假设同心鼓及鼓面具有足够刚度，在受力形变和碰撞过程中不发生弯曲或凹陷，视其为理想的刚体。
+    \item \textbf{忽略空气阻力与横风影响：} 考虑到排球运动速度相对较低且位移较短，忽略飞行与下落过程中的空气阻力及环境风扰动，排球仅受重力作用。
+    \item \textbf{绳索理想化假设：} 假设队员牵拉的绳索不可伸长、质量忽略不计，且始终保持拉紧状态。所有队员施力方向为水平方向，即手沿水平方向运动，靠近或远离鼓面。
+    \item \textbf{颠球周期独立假设：} 碰撞后鼓的运动较为复杂，但对下一次碰撞没有直接影响。因此假设每次颠球，鼓都从特定位置由水平静止状态开始向上运动，直至碰撞；不讨论碰撞后鼓恢复水平静止状态的运动过程。
+    \item \textbf{参数独立性假设：} 假设各队员在进行力度输出和时机控制时的误差相互独立，不存在系统性的连带偏差。
+    \item \textbf{第一问理想条件假设：} 针对最优策略求解（第一问），假设所有队员拉力大小完全相同且发力时机绝对同步；在此条件下，同心鼓无偏转力矩，其运动简化为质心沿竖直方向的一维平动，忽略转动自由度；排球亦仅作竖直抛体运动。在颠球过程中，绳上的拉力保持不变。
+\end{enumerate}
+
+% ============================================================
+%  §3  符号说明
+% ============================================================
+\section{符号说明}
+
+本文建立模型及求解过程中使用的主要物理量及数学符号定义如表 \ref{tab:notations} 所示：
+
+\begin{table}[H]
+\centering
+\caption{主要符号说明}
+\label{tab:notations}
+\begin{tabular}{clc}
+\toprule
+\textbf{符号} & \textbf{物理意义} & \textbf{单位} \\
+\midrule
+$n$          & 团队参与者（队员）人数 & 人 \\
+$l$          & 牵拉鼓面的单根绳索长度 & m \\
+$m_1$        & 排球质量 & kg \\
+$m_2$        & 同心鼓质量 & kg \\
+$h_b$        & 排球被颠起的目标高度 & m \\
+$F$          & 单名队员施加于绳索的拉力大小 & N \\
+$z_0$        & 鼓面初始静止时的竖直下偏距离 & m \\
+$q$          & 发力时间占排球下落时间一半的比例系数 & 无量纲 \\
+$v_1, v_1'$  & 碰撞前、碰撞后的排球运动速度 & m/s \\
+$v_2$        & 碰撞瞬间同心鼓的竖直向上速度 & m/s \\
+$\sigma$     & 队员拉力大小的随机误差标准差 & N \\
+$\sigma_t$   & 队员发力时机的随机误差标准差 & s \\
+$\beta$      & 排球偏离竖直方向的偏斜角度 & $^\circ$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+%  §4  问题分析
+% ============================================================
+\section{问题分析}
+
+"同心协力"项目的核心在于团队成员对拉力大小与时机的精确控制\cite{mao2020}。排球能够连续竖直颠起的前提是碰撞瞬间同心鼓面保持绝对水平，且具备恰当的向上初速度。然而，实际操作中由于人的生理反应极限，完全同步是不可能实现的。因此，本文的分析逻辑由浅入深，按照"理想抽象 $\to$ 真实微扰 $\to$ 统计敏感性 $\to$ 主动控制"的脉络展开：
+
+\begin{itemize}
+    \item \textbf{针对第一问：} 我们首先剔除现实中的干扰因素，将系统降维为一维平动模型。结合完全弹性碰撞理论与单自由度简谐振子常微分方程，推导出维持颠球高度的最优发力大小与时机的闭式解，以此作为后续研究的基础策略基准。
+    
+    \item \textbf{针对第二问：} 在理想基准上引入非理想微扰。同心鼓的运动从一维平动拓展为三维空间内的平动与转动耦合。我们采用欧拉角描述空间姿态，基于牛顿-欧拉方程建立刚体动力学模型\cite{moon1998}。特别地，对于发力时机提前或滞后的时间维度误差，我们通过"冲量等效"原理将其折算为空间上的力度偏差，从而在统一的框架下量化单一及组合误差对鼓面倾斜的瞬态影响。
+    
+    \item \textbf{针对第三问：} 个别误差的计算无法全面评估策略的好坏。现实中误差具有随机性，因此我们引入统计学视角，假设误差服从正态分布。通过定义"长时小力"与"短时大力"两套典型的控制制度，利用蒙特卡洛仿真进行大样本测试。比较不同制度在不同人数规模下的倾角期望与方差，以揭示系统的敏感性规律和最优抗噪策略。
+    
+    \item \textbf{针对第四问：} 分析的最终目的是指导实践。当排球不可避免地发生角度偏斜时，我们需要通过主动不对称发力来纠正轨迹。基于镜面反射物理机制，我们可逆向反推出使得排球归正所需的目标鼓面倾角，并运用非线性优化算法（如 Nelder-Mead 算法）在多维参数空间中搜索最佳的拉力与时机调整方案，最后验证该纠偏方案在噪声环境下的稳定性。
+\end{itemize}
+
+% ============================================================
+%  §5  模型的建立与求解
+% ============================================================
+\section{模型的建立与求解}
+
+\subsection{理想条件下的最佳协作策略（第一问）}
+
+\subsubsection{系统工况与参数设定}
+
+依据前文所述的理想条件基本假设，我们对系统做一维降维处理。本题的基准工况参数设定如下：队员人数 $n=8$，单根绳长 $l=1.7\ \mathrm{m}$，排球质量 $m_1=0.27\ \mathrm{kg}$，同心鼓质量 $m_2=3.6\ \mathrm{kg}$，重力加速度 $g=9.8\ \mathrm{m/s^2}$，目标颠起高度设为 $h_b$。
+
+\subsubsection{排球飞行阶段分析}
+
+排球被颠起后仅受重力作用，做竖直上抛运动。设球离开鼓面时的初速度为 $v_1$（方向向上），由运动学关系可知球到达最高点 $h_b$ 时速度为零，因此：
+\begin{equation}
+  v_1 = \sqrt{2g h_b}
+  \label{eq:v1}
+\end{equation}
+
+球从鼓面上升到最高点的飞行时间为：
+\begin{equation}
+  t_b = \frac{v_1}{g} = \sqrt{\frac{2h_b}{g}}
+  \label{eq:tb}
+\end{equation}
+
+球从最高点自由下落回到鼓面同样需要 $t_b$，故一次完整颠球的周期为 $T_b = 2t_b$。球以速度 $v_1$（方向向下）返回鼓面，准备进行下一次碰撞。
+
+\subsubsection{完全弹性碰撞分析}
+
+设速度方向向上为正、向下为负。球质量为 $m_1$，碰撞前球速为 $v_1$（方向向下，为负值），碰撞后球速为 $v_1'$（方向向上，为正值）。鼓质量为 $m_2$，碰撞前鼓速为 $v_2$（方向向上，为正值），碰撞后鼓速为 $v_2'$。由能量守恒和动量守恒可得：
+\begin{equation}
+  v_1' = \frac{v_1(m_1 - m_2) + 2m_2 v_2}{m_1 + m_2}
+  \label{eq:v1_after}
+\end{equation}
+\begin{equation}
+  v_2' = \frac{v_2(m_2 - m_1) + 2m_1 v_1}{m_1 + m_2}
+  \label{eq:v2_after}
+\end{equation}
+
+假设球自碰撞点以上高度 $h_b$ 自由落下，记 $k=m_2/m_1$，则碰后球速可简化为：
+\begin{equation}
+  v_1' = \frac{(1-k)v_1 + 2kv_2}{k+1}
+  \label{eq:v1k}
+\end{equation}
+
+若要求球弹起恢复到下落时的高度，即保持 $h_b'=h_b$，颠球高度不变，则需 $v_1'=-v_1$。代入式 \eqref{eq:v1k} 解得碰撞瞬间鼓所需速度：
+\begin{equation}
+  v_2 = -\frac{v_1}{k} = \frac{\sqrt{2gh_b}}{k}, \quad k = \frac{m_2}{m_1} \approx 13.33
+  \label{eq:v2_req}
+\end{equation}
+
+进而可得颠球高度与鼓速之间的关系：
+\begin{equation}
+  h_b' = h_b = \frac{k^2 v_2^2}{2g}
+  \label{eq:hb_v2}
+\end{equation}
+
+由于 $k \gg 1$（鼓远重于球），所需鼓速远小于球速，满足实际操作的可行性要求。
+
+\subsubsection{鼓的运动方程}
+
+以手的高度（绳水平时）所在水平面为 $x$-$y$ 平面建立坐标系。设绳长为 $l$，绳与水平方向的夹角为 $\alpha_0$，则鼓初始位置下垂距离为 $z_0 = -l\sin\alpha_0$，即鼓的初始位置坐标为 $(0,0,z_0)$。
+
+假设颠球过程中有 $n$ 名队员，绳上的拉力均为 $F$ 且保持不变。所有队员的水平拉力之和为零，合力方向竖直向上。鼓的质量为 $m_2$，绳长为 $l$，由牛顿第二定律，鼓位置 $z(t)$ 满足以下微分方程：
+\begin{equation}
+  m_2 \frac{\mathrm{d}^2 z}{\mathrm{d}t^2} = -nF\frac{z}{l} - m_2 g, \quad z(0)=z_0,\; z'(0)=0
+  \label{eq:drum_ode}
+\end{equation}
+
+定义辅助常数 $A \equiv n/(lm_2)$，方程简化为标准简谐振子形式：
+\begin{equation}
+  \ddot{z} + AF\,z = -g
+  \label{eq:shm}
+\end{equation}
+
+在初始条件 $z(0)=z_0$，$\dot{z}(0)=0$ 下，通解为：
+\begin{equation}
+  z(t) = \left(z_0 + \frac{g}{AF}\right)\cos\!\left(\sqrt{AF}\,t\right) - \frac{g}{AF}
+  \label{eq:z_sol}
+\end{equation}
+\begin{equation}
+  \dot{z}(t) = -\left(z_0 + \frac{g}{AF}\right)\sqrt{AF}\;\sin\!\left(\sqrt{AF}\,t\right)
+  \label{eq:zdot_sol}
+\end{equation}
+
+\subsubsection{最优策略的闭式解}
+
+定义\textbf{发力时间比例系数} $q$：队员实际施力时长 $T_a$ 与球下落时间 $t_b$ 之比，即
+\begin{equation}
+  T_a = q\,t_b = q\sqrt{\frac{2h_b}{g}}, \quad 0 < q \leq 1
+  \label{eq:Ta_def}
+\end{equation}
+
+鼓在 $T_a$ 时刻（恰好为简谐运动的 $1/4$ 周期）达到最大速度。由此条件 $\sqrt{AF}\cdot T_a = \pi/2$，可解得：
+\begin{equation}
+  AF = \frac{g\pi^2}{8q^2 h_b}
+  \label{eq:AF}
+\end{equation}
+
+进而得到每人所需施加的恒定拉力：
+\begin{equation}
+  F = \frac{AF}{A} = \frac{g\pi^2 l\, m_2}{8\,q^2\,n\,h_b}
+  \label{eq:F_sol}
+\end{equation}
+
+将速度匹配条件 $\dot{z}(T_a)=v_2=\sqrt{2gh_b}/k$ 与式 \eqref{eq:zdot_sol} 联立，解得鼓面的初始下偏量：
+\begin{equation}
+  z_0 = -4h_b\left(\frac{2q^2}{\pi^2} + \frac{q}{k\pi}\right)
+  \label{eq:z0_sol}
+\end{equation}
+
+\subsubsection{数值结果}
+
+将题目工况代入式 \eqref{eq:F_sol} 与 \eqref{eq:z0_sol}，对代表性参数组合 $(h_b,\,q)$ 求解结果如表 \ref{tab:q1} 所示。
+
+\begin{table}[H]
+\centering
+\caption{理想条件下最优协作策略参数（$n=8$，$l=1.7$ m）}
+\label{tab:q1}
+\small
+\begin{tabular}{ccccc}
+\toprule
+$h_b$ (m) & $q$ & $F$ (N) & $|z_0|$ (m) & $T_a$ (s) \\
+\midrule
+0.4 & 0.5 & 92.49  & 0.100 & 0.143 \\
+0.4 & 1.0 & 23.12  & 0.362 & 0.286 \\
+0.6 & 0.5 & 61.66  & 0.150 & 0.175 \\
+0.6 & 1.0 & 15.42  & 0.544 & 0.350 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{参数规律分析}
+
+由式 \eqref{eq:F_sol} 可以得出以下规律：
+
+\begin{enumerate}
+  \item \textbf{拉力与颠球高度成反比}：目标高度越高，所需单人拉力越小。例如，$q=0.5$ 时，从 $h_b=0.4$ m 增至 $0.6$ m，$F$ 从 $92.49$ N 降至 $61.66$ N，降幅约 33\%。
+  \item \textbf{拉力与发力时间占比的平方成反比}：$q$ 减小（即发力时间更短）会使所需拉力急剧增大，对队员体力要求更高。
+  \item \textbf{初始下偏量与高度正相关}：$z_0$ 随 $h_b$ 和 $q$ 单调增大，反映更高的颠球高度需要更大的初始势能储备。
+\end{enumerate}
+
+图 \ref{fig:q1_force} 展示了不同发力占比 $q$ 下单人拉力 $F$ 随目标高度 $h_b$ 的变化趋势。可以看到，$F$ 随 $h_b$ 单调递减，且 $q$ 越小（发力时间越短），所需拉力越大。当 $h_b=0.4$ m、$q=0.4$ 时，$F$ 高达 $144.52$ N，而 $q=1.0$ 时仅需 $23.12$ N。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{../Q1/q1_force_vs_height.png}
+  \caption{不同发力占比 $q$ 下单人拉力随目标颠球高度的变化}
+  \label{fig:q1_force}
+\end{figure}
+
+图 \ref{fig:q1_z0} 给出了初始下偏距离 $|z_0|$ 随发力时间占比 $q$ 的变化。在 $h_b=0.4$ m 时，$q$ 从 $0.02$ 增至 $1.0$，$|z_0|$ 从不足 $0.1$ cm 增长至 $36.24$ cm；$h_b=0.8$ m 时更高达 $72.48$ cm。这反映了更大的施力时长需要更深的初始下偏来积累势能。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{../Q1/q1_z0_vs_q.png}
+  \caption{不同颠球高度下初始下偏距离随发力占比 $q$ 的变化}
+  \label{fig:q1_z0}
+\end{figure}
+
+
+\subsection{现实条件下的鼓面倾斜动力学模型（第二问）}
+
+\subsubsection{坐标系与姿态描述}
+
+采用 ZYX 序的 Tait-Bryan 欧拉角 $(\phi,\,\theta,\,\psi)$ 描述鼓面相对于地面参考系的空间姿态，其中 $\phi$ 为绕 $z$ 轴的偏航角，$\theta$ 为绕 $y'$ 轴的俯仰角，$\psi$ 为绕 $x''$ 轴的翻滚角。从体坐标系到世界坐标系的旋转矩阵为：
+\begin{equation}
+  \boldsymbol{R} = \boldsymbol{R}_z(\phi)\,\boldsymbol{R}_y(\theta)\,\boldsymbol{R}_x(\psi)
+  \label{eq:rotation}
+\end{equation}
+
+鼓的姿态角速度 $(\dot{\phi},\,\dot{\theta},\,\dot{\psi})$ 与体坐标系下的角速度矢量 $\boldsymbol{\omega}_b$ 通过欧拉运动学逆矩阵联系：
+\begin{equation}
+  \begin{pmatrix} \dot{\phi} \\ \dot{\theta} \\ \dot{\psi} \end{pmatrix}
+  = \boldsymbol{E}^{-1}(\phi,\theta) \,\boldsymbol{\omega}_b
+\end{equation}
+
+\subsubsection{绳力建模}
+
+$n$ 名队员均匀分布在鼓的周围，第 $i$ 名队员的手持端位于地面固定位置 $\boldsymbol{H}_i$，绳索在鼓面边缘的附着点为 $\boldsymbol{P}_i$（随鼓姿态变化）。绳的方向矢量为：
+\begin{equation}
+  \hat{\boldsymbol{e}}_i = \frac{\boldsymbol{H}_i - \boldsymbol{P}_i}{|\boldsymbol{H}_i - \boldsymbol{P}_i|}
+\end{equation}
+
+第 $i$ 根绳拉力矢量为 $\boldsymbol{F}_i = F_i\,\hat{\boldsymbol{e}}_i$，其中 $F_i$ 为该队员施加的标量拉力。
+
+\subsubsection{牛顿-欧拉运动方程}
+
+鼓的质心平动方程（牛顿第二定律）：
+\begin{equation}
+  m_2\,\ddot{\boldsymbol{r}}_c = \sum_{i=1}^{n}\boldsymbol{F}_i + m_2\boldsymbol{g}
+\end{equation}
+
+转动方程（欧拉方程，在体坐标系下）\cite{moon1998}：
+\begin{equation}
+  \boldsymbol{I}\,\dot{\boldsymbol{\omega}}_b = \sum_{i=1}^{n}(\boldsymbol{r}_i \times \boldsymbol{F}_i) - \boldsymbol{\omega}_b \times (\boldsymbol{I}\,\boldsymbol{\omega}_b)
+  \label{eq:euler_eq}
+\end{equation}
+其中 $\boldsymbol{I}$ 为鼓在体坐标系下的惯量张量（薄圆柱体近似）：
+\begin{equation}
+  I_{xx} = I_{yy} = \frac{1}{12}m_2(3r^2 + h^2), \quad I_{zz} = \frac{1}{2}m_2 r^2
+\end{equation}
+取 $r=0.20$ m、$h=0.22$ m，计算得 $I_{xx}=I_{yy}\approx 0.087\ \mathrm{kg\cdot m^2}$，$I_{zz}=0.072\ \mathrm{kg\cdot m^2}$。
+
+上述方程构成 12 维状态向量 $\boldsymbol{y}=(x,y,z,\dot{x},\dot{y},\dot{z},\phi,\theta,\psi,\omega_1,\omega_2,\omega_3)^\top$ 的常微分方程初值问题，采用 RK45 自适应步长算法进行高精度求解（相对容差 $10^{-9}$，绝对容差 $10^{-11}$）。
+
+\subsubsection{时机误差的等效力折算}
+
+当某队员的发力时机提前 $\Delta t$ 时，鼓面在该方向上额外积累了由该队员产生的单边角冲量。为避免直接引入时间错位导致非物理的刚体发散翻转，我们提出\textbf{“冲量均摊假说”（Impulse Averaging Hypothesis）}进行降维等效：将提前发力积累的时间冲量 $F_0 \cdot \Delta t$ 均摊到排球完整的腾空周期 $T_{\text{bounce}} = 2\sqrt{2h_b/g}$ 中。在典型工况（$h_b=0.4$ m，基准力 $F_0 \approx 80$ N）下，$T_{\text{bounce}} \approx 0.57$ s。因此，提前 $0.1$ s 约等效于在全周期内增加静态拉力 $\Delta F = F_0 \frac{\Delta t}{T_{\text{bounce}}} = 80 \times \frac{0.1}{0.57} \approx 14.0$ N。这一等效策略成功将极不稳定的时域相位误差转化为易于求解的空域静态力度偏差。
+
+这种"冲量等效"方法将时间维度的误差统一纳入空间力度误差的分析框架，避免了对多时间尺度的复杂建模。
+
+\subsubsection{代表工况仿真结果}
+
+我们设定 $n=8$、$l=1.7$ m、初始下偏 $d_0=0.11$ m 的工况，分别构造了九组代表性误差组合进行仿真。表 \ref{tab:q2} 汇总了各组合下碰撞瞬间的鼓面倾角。
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{发力时机和用力大小取值表}
+\label{tab:q2}
+\begin{tabular}{ccccccccccc}
+\toprule
+序号 & 用力参数 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 鼓面倾角/($^\circ$) \\
+\midrule
+\multirow{2}{*}{1} & 发力时机/s & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & \multirow{2}{*}{0.231} \\
+ & 用力大小/N & \textbf{90} & 80 & 80 & 80 & 80 & 80 & 80 & 80 & \\
+\midrule
+\multirow{2}{*}{2} & 发力时机/s & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & \multirow{2}{*}{0.418} \\
+ & 用力大小/N & \textbf{90} & \textbf{90} & 80 & 80 & 80 & 80 & 80 & 80 & \\
+\midrule
+\multirow{2}{*}{3} & 发力时机/s & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & \multirow{2}{*}{0.179} \\
+ & 用力大小/N & \textbf{90} & 80 & 80 & \textbf{90} & 80 & 80 & 80 & 80 & \\
+\midrule
+\multirow{2}{*}{4} & 发力时机/s & \textbf{--0.1} & 0 & 0 & 0 & 0 & 0 & 0 & 0 & \multirow{2}{*}{0.320} \\
+ & 用力大小/N & 80 & 80 & 80 & 80 & 80 & 80 & 80 & 80 & \\
+\midrule
+\multirow{2}{*}{5} & 发力时机/s & \textbf{--0.1} & \textbf{--0.1} & 0 & 0 & 0 & 0 & 0 & 0 & \multirow{2}{*}{0.575} \\
+ & 用力大小/N & 80 & 80 & 80 & 80 & 80 & 80 & 80 & 80 & \\
+\midrule
+\multirow{2}{*}{6} & 发力时机/s & \textbf{--0.1} & 0 & 0 & \textbf{--0.1} & 0 & 0 & 0 & 0 & \multirow{2}{*}{0.249} \\
+ & 用力大小/N & 80 & 80 & 80 & 80 & 80 & 80 & 80 & 80 & \\
+\midrule
+\multirow{2}{*}{7} & 发力时机/s & \textbf{--0.1} & 0 & 0 & 0 & 0 & 0 & 0 & 0 & \multirow{2}{*}{0.534} \\
+ & 用力大小/N & \textbf{90} & 80 & 80 & 80 & 80 & 80 & 80 & 80 & \\
+\midrule
+\multirow{2}{*}{8} & 发力时机/s & 0 & \textbf{--0.1} & 0 & 0 & \textbf{--0.1} & 0 & 0 & 0 & \multirow{2}{*}{0.387} \\
+ & 用力大小/N & \textbf{90} & 80 & 80 & \textbf{90} & 80 & 80 & 80 & 80 & \\
+\midrule
+\multirow{2}{*}{9} & 发力时机/s & 0 & 0 & 0 & 0 & \textbf{--0.1} & 0 & 0 & \textbf{--0.1} & \multirow{2}{*}{0.070} \\
+ & 用力大小/N & \textbf{90} & 80 & 80 & \textbf{90} & 80 & 80 & 80 & 80 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{结果分析}
+
+从表 \ref{tab:q2} 可以得到以下关键结论：
+
+\textbf{（1）力度误差的空间分布效应。}
+相邻两人同向偏差（序号2，0.418$^\circ$）产生的倾角远大于对角两人偏差（序号3，0.179$^\circ$），比值约为 $2.34:1$。这是由于对角位置的拉力偏差产生的力矩在鼓面上部分抵消，而相邻位置偏差的力矩近乎同向叠加。
+
+\textbf{（2）时机与力度的等效性。}
+对比序号1（1号 +10 N，倾角 0.231$^\circ$）与序号4（1号提前 0.1 s，倾角 0.320$^\circ$），二者量级一致，证实了等效力折算方法的合理性。
+
+\textbf{（3）特殊对消效应。}
+序号9中，力度偏差与时机偏差分别作用于不同方位角的队员对，其力矩几乎完全对消，使得倾角降至仅 0.070$^\circ$——接近理想水平面。
+
+图 \ref{fig:q2_sensitivity} 进一步展示了力度偏差 $\Delta F$ 从 0 到 20 N 连续变化时的倾角响应。可以看到：单人偏差的灵敏度约为 $0.019^\circ/\text{N}$，相邻两人约为 $0.034^\circ/\text{N}$（约 $1.8$ 倍），而对角两人偏差始终为零。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{../Q2/q2_force_sensitivity.png}
+  \caption{不同误差分布模式下鼓面倾角对力度偏差的灵敏度}
+  \label{fig:q2_sensitivity}
+\end{figure}
+
+
+\subsection{协作策略的综合敏感性分析（第三问）}
+
+\subsubsection{两种发力制度的定义}
+
+第一问推导出的目标拉力方程 \eqref{eq:F_sol} 与初始下偏量方程 \eqref{eq:z0_sol} 构成了系统的完全闭式解析解。该解析解表明，发力占比 $q$ 不同会导致截然不同的拉力与位移组合。为了系统比较不同控制边界下的抗干扰能力，我们在第三问中主动将第一问的解析解代入具体参数（以 $n=8$, $l=2.0$ m, $h_b=0.6$ m 为例），严格推导出两套互为对照的极端发力制度：
+
+\begin{itemize}
+  \item \textbf{制度 A（长时小力）}：令发力占比 $q=1.0$（即全程发力）。将 $q=1.0$ 直接代入方程 \eqref{eq:F_sol} 与 \eqref{eq:z0_sol}，解析算出所需的标准拉力极小（$n=8$ 时为 $18.14$ N），但代价是鼓面需要下潜极深（$|z_0|=0.544$ m）。
+  \item \textbf{制度 B（短时大力）}：令鼓面初始下偏仅为 $|z_0|=0.110$ m。代入方程反解出 $q \approx 0.42$（即仅在底部极短时间内爆发发力），进而由方程 \eqref{eq:F_sol} 算出此时必须施加极大的爆发拉力（$n=8$ 时高达 $102.72$ N）。
+\end{itemize}
+
+两种制度在第二问的牛顿-欧拉模型框架下运行，分别测试单人确定性误差与多人随机误差下的鼓面倾角响应。
+
+\subsubsection{单人力度误差分析}
+
+首先考察确定性误差：在 $n$ 人团队中，某一名队员的拉力产生固定偏差（其余人保持标准力），测量该偏差引起的鼓面倾角。分别考虑两类偏差模式：
+\begin{itemize}
+  \item \textbf{相对误差}：该队员拉力为标准力的 $1.1$ 倍（即偏大 $10\%$）；
+  \item \textbf{绝对误差}：该队员拉力比标准力大 $2$ N。
+\end{itemize}
+
+表 \ref{tab:q3_single} 列出了两种制度、三种团队规模下的倾角结果。
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{单人力度误差下倾角的仿真结果}
+\label{tab:q3_single}
+\begin{tabular}{cccccccc}
+\toprule
+误差类型 & 下偏制度 & 人数 & 标准力/N & 某人力/N & 时机/s & 下偏距离/m & 鼓面倾角/$^\circ$ \\
+\midrule
+\multirow{6}{*}{相对误差} & \multirow{3}{*}{制度 A} & 8 & 18.14 & 19.95 & \multirow{3}{*}{0.0} & \multirow{3}{*}{0.544} & 0.3117 \\
+ & & 10 & 14.51 & 15.96 & & & 0.2495 \\
+ & & 12 & 12.09 & 13.30 & & & 0.2080 \\
+\cmidrule(lr){2-8}
+ & \multirow{3}{*}{制度 B} & 8 & 102.72 & 112.99 & \multirow{3}{*}{0.203} & \multirow{3}{*}{0.110} & 0.0479 \\
+ & & 10 & 82.18 & 90.40 & & & 0.0393 \\
+ & & 12 & 68.48 & 75.33 & & & 0.0333 \\
+\midrule
+\multirow{6}{*}{绝对误差} & \multirow{3}{*}{制度 A} & 8 & 18.14 & 20.14 & \multirow{3}{*}{0.0} & \multirow{3}{*}{0.544} & 0.3435 \\
+ & & 10 & 14.51 & 16.51 & & & 0.3435 \\
+ & & 12 & 12.09 & 14.09 & & & 0.3435 \\
+\cmidrule(lr){2-8}
+ & \multirow{3}{*}{制度 B} & 8 & 102.72 & 104.72 & \multirow{3}{*}{0.203} & \multirow{3}{*}{0.110} & 0.0103 \\
+ & & 10 & 82.18 & 84.18 & & & 0.0103 \\
+ & & 12 & 68.48 & 70.48 & & & 0.0103 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{核心发现：}
+
+\begin{enumerate}
+  \item \textbf{制度 B 的倾角远小于制度 A}：以 $n=8$、相对误差为例，制度 A 为 $0.312^\circ$，制度 B 仅为 $0.048^\circ$，后者仅为前者的 $15.4\%$。这是因为制度 B 的基准拉力大（$102.72$ N），同比例偏差虽然绝对值更大，但力矩臂短（下偏量小）且评估窗口对应的角加速度积分时间更短。
+  \item \textbf{绝对误差下倾角与人数无关}：制度 A 下 $+2$ N 偏差产生的倾角恒为 $0.3435^\circ$（$n=8,10,12$ 完全一致），制度 B 下恒为 $0.0103^\circ$。这说明绝对力偏差引起的倾角仅取决于制度本身的几何与动力学参数，而不受团队人数影响。
+  \item \textbf{相对误差下人数越多倾角越小}：$n$ 增大使标准力降低，$10\%$ 相对偏差的绝对量相应减小。例如制度 A 从 $n=8$（$0.312^\circ$）到 $n=12$（$0.208^\circ$），降幅 $33\%$。
+\end{enumerate}
+
+\subsubsection{蒙特卡洛综合敏感性仿真}
+
+单人确定性误差只能反映极端工况。现实中，$n$ 名队员的力度与时机误差均具有随机性。设每位队员的力度误差独立服从 $\mathcal{N}(0,\sigma^2)$，时机误差独立服从 $\mathcal{N}(0,\sigma_t^2)$。时机误差通过功率律等效力折算纳入计算：
+\begin{equation}
+  \sigma_{F_t} = a_t \cdot \sigma_t^{p_t}
+\end{equation}
+其中 $a_t$ 和 $p_t$ 为按制度标定的功率律参数，每人附加独立力度扰动 $\Delta F_t \sim \mathcal{N}(0, \sigma_{F_t}^2)$。
+
+对每组 $(\sigma, \sigma_t)$ 参数执行 $500$ 次蒙特卡洛抽样，统计鼓面倾角的期望（均值）与标准差。
+
+\subsubsection{制度 A 仿真结果}
+
+表 \ref{tab:q3_mcA} 给出制度 A 下三种团队规模在九组误差参数组合下的仿真结果。
+
+\begin{table}[H]
+\centering
+\caption{制度 A 蒙特卡洛仿真结果——鼓面倾角均值/标准差（$^\circ$）}
+\label{tab:q3_mcA}
+\small
+\begin{tabular}{cc|cc|cc|cc}
+\toprule
+ & & \multicolumn{2}{c|}{$n=8$, $F_0=18.14$ N} & \multicolumn{2}{c|}{$n=10$, $F_0=14.51$ N} & \multicolumn{2}{c}{$n=12$, $F_0=12.09$ N} \\
+$\sigma$ (N) & $\sigma_t$ (s) & 均值 & 标准差 & 均值 & 标准差 & 均值 & 标准差 \\
+\midrule
+0 & 0    & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+0 & 0.02 & 0.140 & 0.071 & 0.155 & 0.079 & 0.168 & 0.088 \\
+0 & 0.06 & 0.308 & 0.155 & 0.341 & 0.173 & 0.368 & 0.193 \\
+1 & 0    & 0.436 & 0.220 & 0.483 & 0.245 & 0.522 & 0.273 \\
+1 & 0.02 & 0.449 & 0.243 & 0.516 & 0.259 & 0.540 & 0.286 \\
+1 & 0.06 & 0.527 & 0.283 & 0.594 & 0.300 & 0.643 & 0.339 \\
+3 & 0    & 1.308 & 0.660 & 1.450 & 0.734 & 1.564 & 0.817 \\
+3 & 0.02 & 1.295 & 0.683 & 1.487 & 0.746 & 1.532 & 0.814 \\
+3 & 0.06 & 1.320 & 0.709 & 1.517 & 0.761 & 1.576 & 0.838 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{制度 B 仿真结果}
+
+表 \ref{tab:q3_mcB} 给出制度 B 下的仿真结果。
+
+\begin{table}[H]
+\centering
+\caption{制度 B 蒙特卡洛仿真结果——鼓面倾角均值/标准差（$^\circ$）}
+\label{tab:q3_mcB}
+\small
+\begin{tabular}{cc|cc|cc|cc}
+\toprule
+ & & \multicolumn{2}{c|}{$n=8$, $F_0=102.72$ N} & \multicolumn{2}{c|}{$n=10$, $F_0=82.18$ N} & \multicolumn{2}{c}{$n=12$, $F_0=68.48$ N} \\
+$\sigma$ (N) & $\sigma_t$ (s) & 均值 & 标准差 & 均值 & 标准差 & 均值 & 标准差 \\
+\midrule
+0 & 0    & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+0 & 0.02 & 0.216 & 0.135 & 0.243 & 0.160 & 0.262 & 0.175 \\
+0 & 0.06 & 0.285 & 0.196 & 0.323 & 0.237 & 0.349 & 0.260 \\
+1 & 0    & 0.013 & 0.007 & 0.015 & 0.008 & 0.016 & 0.008 \\
+1 & 0.02 & 0.216 & 0.136 & 0.235 & 0.153 & 0.268 & 0.183 \\
+1 & 0.06 & 0.285 & 0.197 & 0.312 & 0.223 & 0.356 & 0.270 \\
+3 & 0    & 0.040 & 0.020 & 0.044 & 0.023 & 0.048 & 0.025 \\
+3 & 0.02 & 0.220 & 0.140 & 0.240 & 0.156 & 0.273 & 0.187 \\
+3 & 0.06 & 0.288 & 0.201 & 0.316 & 0.225 & 0.360 & 0.275 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{两种制度的对比与核心结论}
+
+综合表 \ref{tab:q3_mcA} 与表 \ref{tab:q3_mcB}，可以得出以下系统性结论：
+
+\textbf{（1）制度 B 对力度误差几乎免疫。}
+在制度 B 下，即使 $\sigma=3.0$ N 且无时机误差（$\sigma_t=0$），$n=8$ 的倾角均值仅为 $0.040^\circ$，标准差 $0.020^\circ$，远小于制度 A 的 $1.308^\circ$（均值）和 $0.660^\circ$（标准差）。这是因为制度 B 的基准力 $102.72$ N 远大于 $3$ N 的扰动，信噪比极高（$F_0/\sigma \approx 34$），而制度 A 的信噪比仅约 $6$（$18.14/3$）。
+
+\textbf{（2）时机误差是制度 B 的主要敏感源。}
+制度 B 下，$\sigma_t$ 从 $0$ 增至 $0.02$ s 使倾角从接近零跃升至 $0.216^\circ$；继续增至 $0.06$ s 后升至 $0.285^\circ$。力度误差对此几乎无附加贡献（$\sigma=0$ 与 $\sigma=3$ 的同行数据差异极小）。这意味着对制度 B 而言，提高团队的发力"节奏感"比提高"力控精度"更为关键。
+
+\textbf{（3）制度 A 下力度误差主导系统不稳定性。}
+在制度 A 中，$\sigma=3$ N 的力度误差使倾角均值高达 $1.3^\circ\sim1.6^\circ$，远超 $\sigma_t=0.06$ s 单独造成的 $0.31^\circ\sim0.37^\circ$。时机误差仅在 $\sigma=0$ 时起显著作用，一旦引入力度误差，时机的增量效应被淹没。
+
+\textbf{（4）团队人数增大并不总是有利。}
+在制度 A 下，$n$ 从 $8$ 增至 $12$，倾角均值反而增大（如 $\sigma=1$, $\sigma_t=0$：$0.436^\circ \to 0.522^\circ$）。这是由于人数增多降低了单人标准力（$18.14 \to 12.09$ N），使得固定的 $1$ N 误差在总力中的相对比例增大。我们称此为\textbf{"人数悖论"}——盲目增加参与者并不能提升系统稳定性，必须同时调整发力制度。
+
+\textbf{（5）综合策略建议。}
+结合以上分析，制度 B（短时大力）在抵抗力度随机误差方面具有压倒性优势，是更为稳健的团队协作策略。团队训练应重点提升发力时机的同步性（$\sigma_t < 0.02$ s），以充分发挥制度 B 的高稳定性。
+
+\subsection{倾斜球的纠偏调整策略（第四问）}
+
+\subsubsection{问题设定与镜面反射原理}
+
+当排球因前次碰撞时鼓面的微小倾斜而偏离竖直方向时，需要在下一次碰撞中通过主动调整鼓面姿态将球弹回竖直。设球偏斜角为 $\beta=1^\circ$，偏斜方位位于 1 号队员（方位角 $\gamma_1 = 0^\circ$）与 2 号队员（方位角 $\gamma_2 = 36^\circ$）之间，且与两人的夹角之比为 $1{:}2$，由此确定球的偏斜方位角：
+\begin{equation}
+  \varphi_{\text{ball}} = \gamma_1 + (\gamma_2 - \gamma_1)\times\frac{1}{3} = 12^\circ
+\end{equation}
+
+排球以偏斜角 $\beta$ 从鼓面上方斜向落下，其入射速度矢量可表示为：
+\begin{equation}
+  \boldsymbol{v}_{\text{in}} = v_1\bigl(\sin\beta\cos\varphi_{\text{ball}},\;\sin\beta\sin\varphi_{\text{ball}},\;-\cos\beta\bigr)
+  \label{eq:v_in}
+\end{equation}
+
+设鼓面法向量为 $\hat{\boldsymbol{n}}$，由完全弹性碰撞的镜面反射定律，碰撞后球的出射速度为：
+\begin{equation}
+  \boldsymbol{v}_{\text{out}} = \boldsymbol{v}_{\text{in}} - 2(\boldsymbol{v}_{\text{in}}\cdot\hat{\boldsymbol{n}})\,\hat{\boldsymbol{n}}
+  \label{eq:reflect}
+\end{equation}
+
+纠偏的目标是使反射后球的速度方向恰好竖直向上，即要求出射速度的水平分量为零：
+\begin{equation}
+  v_{\text{out},x} = 0, \quad v_{\text{out},y} = 0
+  \label{eq:vertical_cond}
+\end{equation}
+
+在小角度近似（$\beta \ll 1$, $\alpha \ll 1$）下，将式 \eqref{eq:v_in} 与 \eqref{eq:reflect} 代入条件 \eqref{eq:vertical_cond}，可以推得鼓面法向量需在球偏斜方向上倾斜 $\beta/2$，且倾斜方位指向球来向的反方向。因此目标鼓面参数为：
+\begin{equation}
+  \alpha_{\text{target}} = \frac{\beta}{2} = 0.5^\circ, \quad
+  \varphi_{\text{target}} = \varphi_{\text{ball}} + 180^\circ = 192^\circ
+\end{equation}
+
+目标法向量（世界坐标系）为：
+\begin{equation}
+  \hat{\boldsymbol{n}}_{\text{target}} = \left(\sin\alpha_{\text{target}}\cos\varphi_{\text{target}},\;\sin\alpha_{\text{target}}\sin\varphi_{\text{target}},\;\cos\alpha_{\text{target}}\right)
+\end{equation}
+
+\subsubsection{发力时机与评估窗口}
+
+本题工况为 $n=10$、$l=2.0$ m、$h_b=0.6$ m，采用制度 B 的基准力 $F_0=82.18$ N。为使非对称力分配有充足的时间在鼓面上产生目标倾角，所有队员的发力时机在制度 B 标准时刻（$0.203$ s）的基础上统一推迟 $0.030$ s，即
+\begin{equation}
+  t_{\text{eval}} = 0.203 + 0.030 = 0.233\ \text{s}
+\end{equation}
+
+额外的 $0.030$ s 延迟为非对称力矩提供了更充裕的角加速度积分窗口，是实现目标倾角的关键设计参数。
+
+\subsubsection{差异化拉力与鼓面倾角的力学关系}
+
+第四问的鼓面倾角求解复用第二问建立的牛顿-欧拉刚体动力学模型（式 \eqref{eq:euler_eq}）。当各队员施加不同大小的拉力 $F_i$ 时，合力矩不再为零，产生净倾覆力矩：
+\begin{equation}
+  \boldsymbol{\tau}_{\text{net}} = \sum_{i=1}^{n} \boldsymbol{r}_i \times \boldsymbol{F}_i
+  \label{eq:tau_net}
+\end{equation}
+其中 $\boldsymbol{r}_i$ 为第 $i$ 根绳在鼓面上的附着点相对质心的位置矢量，$\boldsymbol{F}_i = F_i\,\hat{\boldsymbol{e}}_i$ 为沿绳方向的拉力矢量。
+
+在该力矩驱动下，鼓面姿态随时间演化。设 $t_{\text{eval}}$ 时刻的姿态欧拉角为 $(\phi,\theta,\psi)$，则鼓面实际法向量由旋转矩阵给出：
+\begin{equation}
+  \hat{\boldsymbol{n}}_{\text{actual}} = \boldsymbol{R}(\phi,\theta,\psi)\,\boldsymbol{e}_z
+  \label{eq:n_actual}
+\end{equation}
+其中 $\boldsymbol{e}_z = (0,0,1)^\top$ 为初始法向方向。由此可提取鼓面实际倾角与方位角：
+\begin{equation}
+  \alpha_{\text{actual}} = \arccos(\hat{n}_z), \quad \varphi_{\text{actual}} = \operatorname{atan2}(\hat{n}_y,\,\hat{n}_x)
+  \label{eq:tilt_extract}
+\end{equation}
+
+\subsubsection{非线性优化求解}
+
+在上述时间窗口下，仅需调整 1 号和 2 号队员（最靠近偏斜方位的两人）的拉力，其余队员保持标准力 $F_0$。优化目标为使实际鼓面法向量尽可能逼近 $\hat{\boldsymbol{n}}_{\text{target}}$：
+\begin{equation}
+  \min_{F_1,\,F_2} \left\|\hat{\boldsymbol{n}}_{\text{actual}}(F_1,F_2) - \hat{\boldsymbol{n}}_{\text{target}}\right\|^2
+\end{equation}
+
+由于目标函数 $\hat{\boldsymbol{n}}_{\text{actual}}(F_1,F_2)$ 的求值依赖于牛顿-欧拉 ODE 的数值积分，无法获得解析梯度，因此选用 \textbf{Nelder-Mead 单纯形法}（也称下山单纯形法）进行无梯度优化。
+
+Nelder-Mead 算法由 Nelder 和 Mead 于 1965 年提出，是一种经典的直接搜索方法。其核心思想是在 $d$ 维参数空间中维护一个由 $d+1$ 个顶点构成的\textbf{单纯形}（本题 $d=2$，即三角形），通过以下四种几何操作迭代地移动单纯形逼近最优解：
+
+\begin{enumerate}
+  \item \textbf{反射（Reflection）}：将目标函数值最差的顶点关于其余顶点的质心进行镜像反射，探索相反方向；
+  \item \textbf{扩展（Expansion）}：若反射点优于当前最优，则沿反射方向进一步延伸，以加速收敛；
+  \item \textbf{收缩（Contraction）}：若反射点仍较差，则将最差顶点向质心方向收缩，缩小搜索范围；
+  \item \textbf{缩减（Shrink）}：若收缩也失败，则将除最优顶点外的所有顶点向最优点靠拢，整体缩小单纯形。
+\end{enumerate}
+
+该算法不要求目标函数可微，仅需函数值即可驱动搜索，特别适用于本文中目标函数涉及 ODE 数值积分的"黑箱"优化场景。本文设定函数值容差 $10^{-14}$、最大迭代次数 2000 次，求得最优发力方案如表 \ref{tab:q4_forces} 所示。
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{纠偏最优发力调整方案（$n=10$，$\beta=1^\circ$）}
+\label{tab:q4_forces}
+\begin{tabular}{ccccccccccc}
+\toprule
+参数 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+时机/s & 0.233 & 0.233 & 0.233 & 0.233 & 0.233 & 0.233 & 0.233 & 0.233 & 0.233 & 0.233 \\
+大小/N & 120.50 & 101.36 & 82.18 & 82.18 & 82.18 & 82.18 & 82.18 & 82.18 & 82.18 & 82.18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+1 号队员距偏斜方位最近，承担最大拉力增量（$+38.32$ N，增幅 $46.6\%$）；2 号队员次之（$+19.18$ N，增幅 $23.3\%$）。两人的不对称拉力在 $0.233$ s 的窗口内产生的合力矩恰好使鼓面在 $192^\circ$ 方向上倾斜 $0.5^\circ$，满足镜面反射纠偏需求。
+
+\subsubsection{蒙特卡洛稳定性验证}
+
+理想的纠偏方案能否在存在随机误差的现实环境中保持有效？我们在优化后的力分配方案基础上，叠加力度与时机的随机误差，执行 $500$ 次蒙特卡洛仿真。具体地，第 $i$ 名队员的实际施力为：
+\begin{equation}
+  F_i^{\text{eff}} = F_i^{\text{plan}} + \Delta F_i + \Delta F_{t,i}
+  \label{eq:F_eff}
+\end{equation}
+其中 $\Delta F_i \sim \mathcal{N}(0,\sigma^2)$ 为力度随机误差，$\Delta F_{t,i} \sim \mathcal{N}(0,\sigma_{F_t}^2)$ 为时机误差经功率律折算后的等效力扰动，$\sigma_{F_t} = a_t \cdot \sigma_t^{p_t}$。
+
+评估指标为鼓面倾角偏差在球偏斜方向上的有符号投影，其数学定义为：
+\begin{equation}
+  \delta\alpha = \bigl(\hat{\boldsymbol{n}}_{\text{actual}} - \hat{\boldsymbol{n}}_{\text{target}}\bigr) \cdot \hat{\boldsymbol{d}}_{\text{ball}}
+  \label{eq:delta_alpha}
+\end{equation}
+其中 $\hat{\boldsymbol{d}}_{\text{ball}} = (\cos\varphi_{\text{ball}},\,\sin\varphi_{\text{ball}},\,0)$ 为球偏斜方向的水平单位矢量。正值表示纠偏不足（球仍沿原方向偏斜），负值表示纠偏过度（球反向偏斜），零表示完美纠正。
+
+表 \ref{tab:q4_mc} 汇总了九组误差参数组合下的偏差统计量。
+
+\begin{table}[H]
+\centering
+\caption{纠偏方案在随机误差下的稳定性验证（倾角偏差/$^\circ$）}
+\label{tab:q4_mc}
+\begin{tabular}{cccc}
+\toprule
+$\sigma$ (N) & $\sigma_t$ (s) & 偏差均值 & 偏差标准差 \\
+\midrule
+0   & 0    & $-$0.0000 & 0.0000 \\
+0   & 0.02 & $-$0.0073 & 0.1914 \\
+0   & 0.06 & $-$0.0108 & 0.2436 \\
+1.0 & 0    & $-$0.0004 & 0.0216 \\
+1.0 & 0.02 & $-$0.0157 & 0.1866 \\
+1.0 & 0.06 & $-$0.0215 & 0.2368 \\
+3.0 & 0    & $-$0.0015 & 0.0648 \\
+3.0 & 0.02 & $-$0.0159 & 0.1980 \\
+3.0 & 0.06 & $-$0.0216 & 0.2462 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{结果分析}
+
+\textbf{（1）均值高度收敛于零。}
+所有九组工况中，偏差均值的绝对值均不超过 $0.022^\circ$，最大为 $\sigma=3.0$ N、$\sigma_t=0.06$ s 下的 $-0.0216^\circ$。这意味着优化方案在统计意义上成功消除了 $1^\circ$ 的原始偏斜，纠偏精度极高。
+
+\textbf{（2）标准差主要受时机误差驱动。}
+偏差标准差的主控因素是 $\sigma_t$：无时机误差时标准差极小（$\sigma=3$ N 时仅 $0.065^\circ$），而 $\sigma_t=0.02$ s 即使标准差跃升至 $\sim0.19^\circ$。这与第三问中制度 B 的结论完全一致——时机同步性是短时大力策略的瓶颈。
+
+\textbf{（3）纠偏方案继承了制度 B 的稳定性。}
+与第三问制度 B 的蒙特卡洛结果对比，纠偏方案的偏差标准差处于同一量级（$0.19^\circ\sim0.25^\circ$），未因引入非对称力而显著放大系统噪声。这归功于优化变量仅涉及两名队员的拉力，其余八人的标准力为系统提供了稳定的"锚定"力矩。
+
+\section{模型评价与推广}
+
+本文建立了从理想到现实、从分析到控制的多层次动力学模型体系，主要成果总结如下：
+
+\begin{enumerate}
+  \item \textbf{闭式解策略基准}：在理想条件下推导了拉力 $F$ 与初始下偏量 $z_0$ 关于颠球高度 $h_b$ 和发力占比 $q$ 的闭式解，建立了后续各问分析的基准。
+  \item \textbf{三维姿态动力学模型}：基于牛顿-欧拉方程构建了 12 维刚体 ODE 模型，成功量化了力度与时机误差对鼓面倾角的影响。九组代表工况揭示了误差空间分布的对消效应。
+  \item \textbf{制度 B 的稳定性优势}：通过 500 次蒙特卡洛仿真，证明"短时大力"制度（制度 B）在力度误差下几乎免疫，其主要敏感源为时机误差。发现了制度 A 下的"人数悖论"。
+  \item \textbf{镜面反射纠偏策略}：对 $\beta=1^\circ$ 偏斜，通过 Nelder-Mead 优化得出了 1 号（$120.50$ N）与 2 号（$101.36$ N）的差异化拉力方案，蒙特卡洛验证表明方案在强噪声下偏差均值仍不超过 $0.022^\circ$，稳定性良好。
+\end{enumerate}
+
+\subsection{模型评价}
+
+\textbf{模型优点：}
+\begin{enumerate}
+  \item \textbf{理论与数值互补}：第一问给出了拉力与初始下偏量的完整闭式解，物理意义清晰、可解析验证；第二问引入牛顿-欧拉方程后转向高精度数值积分（RK45），兼顾了严谨性与可操作性。
+  \item \textbf{冲量等效方法}：将时机误差统一折算为力度偏差，避免了多时间尺度的复杂动力学建模，使得第三问的蒙特卡洛框架可以在统一参数空间内高效运行。
+  \item \textbf{多维度敏感性评估}：通过两种制度 $\times$ 三种人数 $\times$ 九组误差参数的系统对比，揭示了"人数悖论"等非直觉性结论，对实际训练具有指导价值。
+  \item \textbf{闭环纠偏设计}：从镜面反射原理出发，结合 Nelder-Mead 优化与蒙特卡洛验证，形成了"检测$\to$计算$\to$纠偏$\to$验证"的完整控制闭环。
+\end{enumerate}
+
+\textbf{模型不足与改进方向：}
+\begin{enumerate}
+  \item 模型假设了完全弹性碰撞与恒定拉力，现实中排球存在一定的能量耗散（恢复系数 $e<1$），可进一步引入非完全弹性碰撞模型。
+  \item 当前模型假设每次颠球独立，未考虑多次连续颠球间的状态传递与累积误差。可建立多步动态规划模型研究长期稳定性。
+  \item 绳索的弹性形变与鼓面柔性振动均被忽略，对于高频大力工况可能产生可观的修正。
+\end{enumerate}
+
+\subsection{模型推广}
+
+本文建立的刚体动力学建模框架与蒙特卡洛敏感性分析方法具有较强的推广性，可应用于以下场景：
+\begin{itemize}
+  \item \textbf{多人协作机器人}：多臂协作搬运或装配中，末端执行器因各臂控制误差而产生姿态偏差的分析与补偿。
+  \item \textbf{航天器姿态控制}：多推力器系统中推力不均衡对航天器翻滚的影响评估。
+  \item \textbf{体育训练科学}：花样跳伞、赛艇等多人同步运动项目中，个体时机误差对整体表现的定量分析。
+\end{itemize}
+
+% ============================================================
+%  参考文献
+% ============================================================
+\begin{thebibliography}{9}
+\bibitem{mao2020}
+毛紫阳, 王丹, 吴孟达. “同心协力”策略研究[J]. 数学建模及其应用, 2020, 9(1): 40-48.
+
+\bibitem{moon1998}
+MOON F C. Applied Dynamics[M]. Applied Dynamics, Wiley, 1998.
+
+\bibitem{cai2019}
+蔡志杰. 同心协力策略分析[C]. 2019 年全国大学生数学建模竞赛赛题评讲与经验交流会. 珠海, 2019.11.22—11.24.
+
+\bibitem{antigravity}
+Google DeepMind. Antigravity AI Coding Assistant[OL]. [2026-06-12]. https://deepmind.google.
+\end{thebibliography}
+
+% ============================================================
+%  附录
+% ============================================================
+\appendix
+
+\section{关键代码}
+
+本附录所列的各项物理模型求解器、仿真引擎及纠偏优化代码均在 Antigravity AI 编码助手的辅助下编写与调试\cite{antigravity}。
+
+\subsection{第一问：理想策略闭式解求解器}
+
+\begin{verbatim}
+class IdealStrategySolver:
+    def __init__(self, n, l, m1, m2, g=9.8):
+        self.n, self.l, self.m1, self.m2, self.g = n, l, m1, m2, g
+        self.k = m2 / m1          # 质量比
+        self.A = n / (l * m2)     # 辅助常数
+
+    def solve(self, hb, q):
+        g, k, A = self.g, self.k, self.A
+        AF = g * pi**2 / (8 * q**2 * hb)       # 式(13)
+        F  = AF / A                              # 式(14)
+        Ta = pi / (2 * sqrt(AF))                 # 1/4周期
+        z0 = -4*hb*(2*q**2/pi**2 + q/(k*pi))    # 式(15)
+        return {"F_N": F, "Ta_s": Ta, "z0_m": z0}
+\end{verbatim}
+
+\subsection{第二问：牛顿-欧拉刚体动力学 ODE 右端函数}
+
+\begin{verbatim}
+def _rhs(self, t, y, F_amp, t_onset):
+    com, vel = y[0:3], y[3:6]
+    phi, theta, psi = y[6:9]
+    omega = y[9:12]
+
+    active = (t >= t_onset).astype(float)
+    F_mag  = F_amp * active
+
+    R = rotation_matrix(phi, theta, psi)
+    F_vec, rel, _ = self.forces_world(com, R, F_mag)
+
+    # 平动: m2*a = sum(F) + 重力
+    F_total = F_vec.sum(axis=0) + [0, 0, -m2*g]
+    acc = F_total / self.m2
+
+    # 转动: M = I*eps + omega x (I*omega)
+    M_body = R.T @ np.cross(rel, F_vec).sum(axis=0)
+    eps = Iinv @ (M_body - np.cross(omega, I @ omega))
+
+    ang_dot = euler_kinematics_inv(phi, theta) @ omega
+    return np.concatenate([vel, acc, ang_dot, eps])
+\end{verbatim}
+
+\subsection{第三问：蒙特卡洛敏感性分析仿真引擎}
+
+\begin{verbatim}
+class SensitivitySolver:
+    def __init__(self, n, regime, l):
+        rg = Q3_REGIME[regime]
+        self.d0, self.win = rg["d0"], rg["win"]
+        self.F_std = rg["F_std"][n]
+        self.solver = DrumTiltSolver(n=n, l=l, d0=self.d0)
+        self.a_t, self.p_t = rg["a_t"], rg["p_t"]
+
+    def _tilt_random(self, sigma, sigma_t, rng):
+        """单次抽样: 力度+时机误差 -> 倾角"""
+        dF = rng.normal(0, sigma, self.n)
+        sigma_Ft = self.a_t * (sigma_t ** self.p_t)
+        dFt = rng.normal(0, sigma_Ft, self.n)
+        F_eff = np.clip(self.F_std + dF + dFt, 0, None)
+        r = self.solver.solve_case(
+            F_eff, np.zeros(self.n),
+            t_eval=self.win, calib=1.0)
+        return r["tilt_at_eval"]
+
+    def monte_carlo(self, sigma, sigma_t, n_sim=300):
+        rng = np.random.default_rng(2019)
+        tilts = np.array([
+            self._tilt_random(sigma, sigma_t, rng)
+            for _ in range(n_sim)])
+        return {"mean": tilts.mean(),
+                "std": tilts.std()}
+\end{verbatim}
+
+\subsection{第四问：Nelder-Mead 纠偏优化目标函数}
+
+\begin{verbatim}
+def optimize_forces(self, target_normal, F0, t_delay=0.03):
+    def objective(x):
+        F_adj = F0.copy()
+        F_adj[0], F_adj[1] = x[0], x[1]
+        t_eval = self.base_teval + t_delay
+        res = self.solver.solve_case(F_adj, np.zeros(n), t_eval)
+        n_actual = res["normal_at_eval"]
+        return np.sum((n_actual - target_normal)**2)
+
+    result = minimize(objective, x0=[F0[0]*1.3, F0[1]*1.1],
+                      method="Nelder-Mead",
+                      options={"xatol":1e-14, "maxiter":2000})
+    return result.x
+\end{verbatim}
+
+\section{附件明细}
+
+\begin{table}[H]
+\centering
+\caption{项目文件清单}
+\small
+\begin{tabular}{lll}
+\toprule
+\textbf{文件路径} & \textbf{类型} & \textbf{说明} \\
+\midrule
+\multicolumn{3}{l}{\textbf{全局配置}} \\
+config.py           & 代码 & 全局物理参数与惯量矩阵定义 \\
+plot\_style.py      & 代码 & 统一绘图样式配置 \\
+\midrule
+\multicolumn{3}{l}{\textbf{Q1 — 理想条件下的最优策略}} \\
+Q1/q1\_collision\_solver.py     & 代码 & 闭式解求解器 \\
+Q1/q1\_collision\_results.csv   & 数据 & 四组 $(h_b, q)$ 求解结果 \\
+Q1/q1\_force\_vs\_height\_plot.py & 代码 & 拉力随高度变化绘图 \\
+Q1/q1\_z0\_vs\_q\_plot.py         & 代码 & 下偏量随 $q$ 变化绘图 \\
+Q1/q1\_force\_vs\_height.png     & 图片 & 拉力随高度变化图 \\
+Q1/q1\_z0\_vs\_q.png             & 图片 & 下偏量随 $q$ 变化图 \\
+\midrule
+\multicolumn{3}{l}{\textbf{Q2 — 鼓面倾斜动力学模型}} \\
+Q2/q2\_tilt\_solver.py          & 代码 & 牛顿-欧拉 12 维 ODE 求解器 \\
+Q2/q2\_table2\_simulate.py     & 代码 & 九组工况批量仿真 \\
+Q2/q2\_table2\_results.csv      & 数据 & 九组倾角结果 \\
+Q2/q2\_force\_sensitivity.png   & 图片 & 力度偏差灵敏度图 \\
+\midrule
+\multicolumn{3}{l}{\textbf{Q3 — 综合敏感性分析}} \\
+Q3/q3\_sensitivity\_solver.py   & 代码 & 蒙特卡洛仿真引擎 \\
+Q3/q3\_table3\_results.csv      & 数据 & 单人误差 12 组结果 \\
+Q3/q3\_table4\_results.csv      & 数据 & 蒙特卡洛 54 组结果 \\
+\midrule
+\multicolumn{3}{l}{\textbf{Q4 — 纠偏调整策略}} \\
+Q4/q4\_adjustment\_solver.py    & 代码 & 镜面反射 + Nelder-Mead 优化 \\
+Q4/q4\_table5\_results.csv      & 数据 & 最优力分配方案 \\
+Q4/q4\_table6\_results.csv      & 数据 & 蒙特卡洛稳定性验证 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
